@@ -273,14 +273,6 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
                     <span className="text-slate-900 font-semibold text-left">{data.blnThn}</span>
                   </div>
                 )}
-
-                {data.produk && (
-                  <div className={`grid ${is58 ? 'grid-cols-[74px_10px_1fr]' : 'grid-cols-[98px_12px_1fr]'} items-baseline`}>
-                    <span className="text-slate-600 font-medium">PRODUK</span>
-                    <span className="text-slate-900 font-bold text-center">:</span>
-                    <span className="text-slate-900 font-semibold uppercase text-left truncate">{data.produk}</span>
-                  </div>
-                )}
               </>
             ) : isTransfer ? (
               <>

@@ -267,7 +267,6 @@ export function generatePlainTextReceipt(data: ReceiptData, paperSize: PaperSize
     lines.push(formatTwoColumns('NO TELKOM', data.noTelkom || data.idPel || '-', width));
     if (data.nama) lines.push(formatTwoColumns('NAMA', data.nama.toUpperCase(), width));
     lines.push(formatTwoColumns('BLN / THN', data.blnThn || data.periode || 'OKT 2026', width));
-    if (data.produk) lines.push(formatTwoColumns('PRODUK', data.produk.toUpperCase(), width));
   } else if (isTransfer) {
     if (data.bankTujuan) lines.push(formatTwoColumns('BANK TUJUAN', data.bankTujuan.toUpperCase(), width));
     lines.push(formatTwoColumns('NO REKENING', data.noRekening || data.idPel || '-', width));
@@ -442,7 +441,6 @@ export function buildEscPosBuffer(data: ReceiptData, paperSize: PaperSize = '58m
     if (data.nama) addText(formatTwoColumns('NAMA', data.nama.toUpperCase(), width) + '\n');
     addBytes(ESC_POS.BOLD_OFF);
     addText(formatTwoColumns('BLN / THN', data.blnThn || data.periode || 'OKT 2026', width) + '\n');
-    if (data.produk) addText(formatTwoColumns('PRODUK', data.produk.toUpperCase(), width) + '\n');
   } else if (isTransfer) {
     if (data.bankTujuan) addText(formatTwoColumns('BANK TUJUAN', data.bankTujuan.toUpperCase(), width) + '\n');
     addBytes(ESC_POS.BOLD_ON);

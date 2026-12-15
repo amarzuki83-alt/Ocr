@@ -122,11 +122,7 @@ export function generateReceiptCanvas(data: ReceiptData, paperSize: PaperSize = 
       drawRowWithColon(ctx, 'BLN / THN', data.blnThn.toUpperCase(), xLabel, xColon, xValue, y, { fontSize: baseFontSize });
       y += 14;
     }
-    if (data.produk) {
-      drawRowWithColon(ctx, 'PRODUK', data.produk.toUpperCase(), xLabel, xColon, xValue, y, { fontSize: baseFontSize });
-      y += 14;
-    }
-  } else if (isTransfer) {
+    } else if (isTransfer) {
     // Struk Kirim Uang / Transfer Bank Details
     if (data.bankTujuan) {
       drawRowWithColon(ctx, 'BANK TUJUAN', data.bankTujuan.toUpperCase(), xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });
@@ -518,8 +514,7 @@ export async function shareReceiptToWhatsApp(
       captionLines.push(
         `*NO TELKOM*       : ${data.noTelkom || data.idPel || '-'}`,
         `*NAMA*            : ${data.nama || '-'}`,
-        `*BLN/THN*         : ${data.blnThn || '-'}`,
-        `*PRODUK*          : ${data.produk || 'INDIHOME INTERNET'}`
+        `*BLN/THN*         : ${data.blnThn || '-'}`
       );
     } else if (waIsTransfer) {
       if (data.bankTujuan) captionLines.push(`*BANK TUJUAN*  : ${data.bankTujuan.toUpperCase()}`);

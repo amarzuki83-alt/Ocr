@@ -253,7 +253,7 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
             {isIndihome ? (
               <>
                 <div className={`grid ${is58 ? 'grid-cols-[74px_10px_1fr]' : 'grid-cols-[98px_12px_1fr]'} items-baseline`}>
-                  <span className="text-slate-700 font-semibold">NO TELKOM / IDPEL</span>
+                  <span className="text-slate-700 font-semibold">NO TELKOM</span>
                   <span className="text-slate-900 font-bold text-center">:</span>
                   <span className="text-slate-950 font-bold tracking-wider text-left">{data.noTelkom || data.idPel || '-'}</span>
                 </div>

@@ -264,7 +264,7 @@ export function generatePlainTextReceipt(data: ReceiptData, paperSize: PaperSize
   const kwhValue = getReceiptKwh(data);
 
   if (isIndihome) {
-    lines.push(formatTwoColumns('NO TELKOM / IDPEL', data.noTelkom || data.idPel || '-', width));
+    lines.push(formatTwoColumns('NO TELKOM', data.noTelkom || data.idPel || '-', width));
     if (data.nama) lines.push(formatTwoColumns('NAMA', data.nama.toUpperCase(), width));
     lines.push(formatTwoColumns('BLN / THN', data.blnThn || data.periode || 'OKT 2026', width));
     if (data.produk) lines.push(formatTwoColumns('PRODUK', data.produk.toUpperCase(), width));
@@ -438,7 +438,7 @@ export function buildEscPosBuffer(data: ReceiptData, paperSize: PaperSize = '58m
 
   if (isIndihome) {
     addBytes(ESC_POS.BOLD_ON);
-    addText(formatTwoColumns('NO TELKOM/IDPEL', data.noTelkom || data.idPel || '-', width) + '\n');
+    addText(formatTwoColumns('NO TELKOM', data.noTelkom || data.idPel || '-', width) + '\n');
     if (data.nama) addText(formatTwoColumns('NAMA', data.nama.toUpperCase(), width) + '\n');
     addBytes(ESC_POS.BOLD_OFF);
     addText(formatTwoColumns('BLN / THN', data.blnThn || data.periode || 'OKT 2026', width) + '\n');

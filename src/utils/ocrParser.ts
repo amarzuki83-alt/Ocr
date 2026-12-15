@@ -1402,27 +1402,6 @@ export function extractNoRefFromText(text: string, lines: string[]): string {
  * Standard Presets
  */
 export const SAMPLE_PRESETS: Record<string, ReceiptData> = {
-  plnPostpaid: {
-    loket: 'LOKET PPOB ATHAR DIGITAL',
-    alamat: 'Jl. Raya Bapuhbandung Glagah',
-    headerTitle: 'STRUK PEMBAYARAN TAGIHAN LISTRIK',
-    subHeader: '',
-    idPel: '518030613266',
-    noMeter: '',
-    nama: 'ARSAN',
-    tarifDaya: 'R1M / 900 VA',
-    standMeter: '17244 - 17472',
-    blnThn: 'NOV 2026',
-    tagihan: 339082,
-    adminBank: 5000,
-    totalBayar: 344082,
-    tanggal: '19/11/2026 19:49:04 WIB',
-    noRef: 'PLN19112638920145',
-    footerDisclaimer: 'Simpan struk ini sebagai bukti pembayaran',
-    footerGreeting: 'Terimakasih',
-    extraFields: [],
-  },
-
   bpjs: {
     loket: 'LOKET PPOB ATHAR DIGITAL',
     alamat: 'Jl. Raya Bapuhbandung Glagah',

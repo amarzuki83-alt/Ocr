@@ -112,7 +112,7 @@ export function generateReceiptCanvas(data: ReceiptData, paperSize: PaperSize = 
   if (isIndihome) {
     // Struk Tagihan IndiHome / Telkom Details
     const noTelkomVal = data.noTelkom || data.idPel || '-';
-    drawRowWithColon(ctx, 'NO TELKOM / IDPEL', noTelkomVal, xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });
+    drawRowWithColon(ctx, 'NO TELKOM', noTelkomVal, xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });
     y += 15;
     if (data.nama) {
       drawRowWithColon(ctx, 'NAMA', data.nama.toUpperCase(), xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });
@@ -516,7 +516,7 @@ export async function shareReceiptToWhatsApp(
 
     if (waIsIndihome) {
       captionLines.push(
-        `*NO TELKOM/IDPEL* : ${data.noTelkom || data.idPel || '-'}`,
+        `*NO TELKOM*       : ${data.noTelkom || data.idPel || '-'}`,
         `*NAMA*            : ${data.nama || '-'}`,
         `*BLN/THN*         : ${data.blnThn || '-'}`,
         `*PRODUK*          : ${data.produk || 'INDIHOME INTERNET'}`

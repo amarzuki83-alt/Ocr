@@ -29,8 +29,8 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 
 export default function App() {
-  // Receipt Data State initialized with PLN Postpaid standard
-  const [receiptData, setReceiptData] = useState<ReceiptData>(SAMPLE_PRESETS.plnPostpaid);
+  // Receipt Data State initialized with IndiHome standard
+  const [receiptData, setReceiptData] = useState<ReceiptData>(SAMPLE_PRESETS.indihome);
   const [paperSize, setPaperSize] = useState<PaperSize>('58mm');
   const [autoCalculate, setAutoCalculate] = useState<boolean>(true);
   const [isCopied, setIsCopied] = useState<boolean>(false);

@@ -181,13 +181,6 @@ export const OcrScanner: React.FC<OcrScannerProps> = ({
           <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Contoh:</span>
           <button
             type="button"
-            onClick={() => onLoadPreset(SAMPLE_PRESETS.plnPostpaid)}
-            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-slate-600 transition active:scale-95"
-          >
-            PLN Pascabayar
-          </button>
-          <button
-            type="button"
             onClick={() => onLoadPreset(SAMPLE_PRESETS.bpjs)}
             className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-700 hover:bg-slate-600 text-emerald-300 border border-slate-600 transition active:scale-95"
           >

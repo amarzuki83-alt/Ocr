@@ -157,6 +157,21 @@ export function cleanPlnIdPel(raw: string): string {
 }
 
 /**
+ * Cleans and normalizes IndiHome No Telkom / IDPEL:
+ * - Ignores colons and stray characters misread from image
+ * - Standardizes number length
+ */
+export function cleanIndihomeNoTelkom(raw: string): string {
+  if (!raw) return '';
+  let digits = cleanDigitSequence(raw);
+  // If colon ':' was misread as '1' leading to 13 digits starting with '11'
+  if (digits.length === 13 && digits.startsWith('11')) {
+    digits = digits.substring(1);
+  }
+  return digits;
+}
+
+/**
  * High-Precision Indonesian Name Normalizer:
  * - Fixes 'afandt' / 'afand1' / 'afand|' -> 'AFANDI' (guarantees zero misspelling)
  * - Fixes Indonesian name endings where terminal 't' is misread for 'i' (efendt -> efendi, kusnadt -> kusnadi, etc.)
@@ -1099,7 +1114,7 @@ export function parseReceiptFromOcr(ocrText: string): Partial<ReceiptData> {
     const telkomMatch = text.match(/(?:NO[\s/.]*TELKOM|NO[\s/.]*INTERNET|NO[\s/.]*TELP|IDPEL|NO[\s/.]*PELANGGAN)\s*[:.]?\s*([0-9OIlSBZ\s-]{10,14})/i) ||
                         text.match(/\b(1[0-9OIlSBZ]{11})\b/);
     if (telkomMatch && telkomMatch[1]) {
-      const cleanNum = cleanDigitSequence(telkomMatch[1]);
+      const cleanNum = cleanIndihomeNoTelkom(telkomMatch[1]);
       parsed.noTelkom = cleanNum;
       parsed.idPel = cleanNum;
     }

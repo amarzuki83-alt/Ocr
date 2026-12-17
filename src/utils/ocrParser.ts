@@ -1061,17 +1061,17 @@ export function parseReceiptFromOcr(ocrText: string): Partial<ReceiptData> {
     footerGreeting: 'Terimakasih',
   };
 
-  // Header detection
-  const isIndihomeScan = /INDIHOME|TELKOM|SPEEDY/i.test(text);
-  const isTransferScan = !isIndihomeScan && /TRANSFER|KIRIM\s*UANG|REKENING\s*TUJUAN|NOMINAL\s*TRF|NOMINAL\s*TRANSFER|SUMBER\s*DANA|REK\s*SUMBER/i.test(text);
-  const isTokenScan = !isIndihomeScan && !isTransferScan && (
+  // Header detection with strict priority: BPJS > Transfer > Token > IndiHome > PLN Postpaid
+  const isBpjsScan = /BPJS|KESEHATAN|KETENAGAKERJAAN|NO\s*POLIS|NO\s*PESERTA/i.test(text);
+  const isTransferScan = !isBpjsScan && /TRANSFER|KIRIM\s*UANG|REKENING\s*TUJUAN|NOMINAL\s*TRF|NOMINAL\s*TRANSFER|SUMBER\s*DANA|REK\s*SUMBER/i.test(text);
+  const isTokenScan = !isBpjsScan && !isTransferScan && (
     /TOKEN|PRABAYAR|PREPAID|STROOM|STROM/i.test(text) ||
     /JML[\s/.]*K[WV][HN]|JUMLAH[\s/.]*K[WV][HN]|ENERGI|K[WV][HN]\s*DITERIMA/i.test(text) ||
     Boolean(text.match(/\b\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}\b/)) ||
     Boolean(text.match(/\b\d{20}\b/)) ||
     (/NO[\s/.]*METER/i.test(text) && !/PASCA/i.test(text) && /K[WV][HN]/i.test(text))
   );
-  const isBpjsScan = !isIndihomeScan && !isTransferScan && !isTokenScan && /BPJS|KESEHATAN|KETENAGAKERJAAN/i.test(text);
+  const isIndihomeScan = !isBpjsScan && !isTransferScan && !isTokenScan && /INDIHOME|TELKOM|SPEEDY/i.test(text) && !/BPJS|KESEHATAN/i.test(text);
   if (isIndihomeScan) {
     parsed.headerTitle = 'STRUK PEMBAYARAN TAGIHAN INDIHOME';
     parsed.tarifDaya = '';

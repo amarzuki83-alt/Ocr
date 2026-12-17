@@ -112,16 +112,16 @@ export default function App() {
 
   // Handle OCR Completion: merge detected fields with existing
   const handleOcrScanComplete = (parsed: Partial<ReceiptData>, rawText: string) => {
-    const isIndihomeScan = (parsed.headerTitle || '').includes('INDIHOME') || (parsed.headerTitle || '').includes('TELKOM') || Boolean(parsed.noTelkom) || Boolean(parsed.produk);
-    const isTransferScan = !isIndihomeScan && ((parsed.headerTitle || '').includes('KIRIM') || (parsed.headerTitle || '').includes('TRANSFER') || Boolean(parsed.bankTujuan) || Boolean(parsed.noRekening) || Boolean(parsed.namaPenerima) || Boolean(parsed.namaPengirim));
-    const isTokenScan = !isIndihomeScan && !isTransferScan && (
+    const isBpjsScan = (parsed.headerTitle || '').includes('BPJS') || Boolean(parsed.noPolis) || Boolean(parsed.jmlPeserta) || /BPJS|KESEHATAN|KETENAGAKERJAAN/i.test(rawText);
+    const isTransferScan = !isBpjsScan && ((parsed.headerTitle || '').includes('KIRIM') || (parsed.headerTitle || '').includes('TRANSFER') || Boolean(parsed.bankTujuan) || Boolean(parsed.noRekening) || Boolean(parsed.namaPenerima) || Boolean(parsed.namaPengirim));
+    const isTokenScan = !isBpjsScan && !isTransferScan && (
       (parsed.headerTitle || '').includes('TOKEN') ||
       (parsed.headerTitle || '').includes('PRABAYAR') ||
       (parsed.headerTitle || '').includes('PREPAID') ||
       Boolean(parsed.stroomToken) ||
       Boolean(parsed.kwh)
     );
-    const isBpjsScan = !isIndihomeScan && !isTransferScan && !isTokenScan && ((parsed.headerTitle || '').includes('BPJS') || Boolean(parsed.noPolis) || Boolean(parsed.jmlPeserta));
+    const isIndihomeScan = !isBpjsScan && !isTransferScan && !isTokenScan && ((parsed.headerTitle || '').includes('INDIHOME') || (parsed.headerTitle || '').includes('TELKOM') || Boolean(parsed.noTelkom)) && !/BPJS|KESEHATAN/i.test(rawText);
 
     setReceiptData((prev) => {
       const cleanExtra = (parsed.extraFields || prev.extraFields || []).filter((f) => 
@@ -137,29 +137,29 @@ export default function App() {
         ...parsed,
         adminBank,
         totalBayar,
-        noTelkom: parsed.noTelkom || (isIndihomeScan ? (parsed.idPel || prev.noTelkom || '') : (prev.noTelkom || '')),
-        produk: parsed.produk || (isIndihomeScan ? 'INDIHOME INTERNET 30 MBPS' : (prev.produk || '')),
+        noTelkom: isIndihomeScan ? (parsed.noTelkom || parsed.idPel || '') : '',
+        noPolis: isBpjsScan ? (parsed.noPolis || parsed.idPel || '') : '',
+        jmlPeserta: isBpjsScan ? (parsed.jmlPeserta || '1 ORANG') : '',
+        periode: isBpjsScan ? (parsed.periode || parsed.blnThn || '') : (isIndihomeScan ? '' : (parsed.periode || '')),
         // Pastikan sumber dana / pengirim, no rekening tujuan, dan penerima strictly menggunakan data hasil upload
-        bankTujuan: parsed.bankTujuan !== undefined ? parsed.bankTujuan : (isTransferScan ? 'BANK BRI' : prev.bankTujuan || ''),
-        noRekening: parsed.noRekening !== undefined ? parsed.noRekening : (isTransferScan ? '' : prev.noRekening || ''),
-        namaPenerima: parsed.namaPenerima !== undefined ? parsed.namaPenerima : (isTransferScan ? '' : prev.namaPenerima || ''),
-        namaPengirim: parsed.namaPengirim !== undefined ? parsed.namaPengirim : (isTransferScan ? '' : prev.namaPengirim || ''),
-        nama: (isTransferScan ? (parsed.namaPenerima || parsed.nama || '') : (parsed.nama || prev.nama || '')),
+        bankTujuan: parsed.bankTujuan !== undefined ? parsed.bankTujuan : (isTransferScan ? 'BANK BRI' : ''),
+        noRekening: parsed.noRekening !== undefined ? parsed.noRekening : (isTransferScan ? '' : ''),
+        namaPenerima: parsed.namaPenerima !== undefined ? parsed.namaPenerima : (isTransferScan ? '' : ''),
+        namaPengirim: parsed.namaPengirim !== undefined ? parsed.namaPengirim : (isTransferScan ? '' : ''),
+        nama: isTransferScan ? (parsed.namaPenerima || parsed.nama || '') : (parsed.nama || prev.nama || ''),
         statusTransaksi: parsed.statusTransaksi || 'BERHASIL / SUKSES',
-        blnThn: (isTokenScan || isTransferScan) ? '' : (parsed.blnThn !== undefined ? parsed.blnThn : prev.blnThn),
+        blnThn: (isTokenScan || isTransferScan || isBpjsScan) ? '' : (parsed.blnThn !== undefined ? parsed.blnThn : prev.blnThn),
         standMeter: (isTokenScan || isBpjsScan || isTransferScan || isIndihomeScan) ? '' : (parsed.standMeter !== undefined ? parsed.standMeter : prev.standMeter),
         // Pastikan tarif/daya dan kwh hasil upload strictly sesuai gambar yang diupload
         tarifDaya: (isBpjsScan || isTransferScan || isIndihomeScan)
           ? ''
           : (parsed.tarifDaya !== undefined && parsed.tarifDaya !== '' ? parsed.tarifDaya : (prev.tarifDaya || '')),
-        noPolis: parsed.noPolis || prev.noPolis || '',
-        jmlPeserta: parsed.jmlPeserta || prev.jmlPeserta || '',
-        periode: parsed.periode || prev.periode || '',
-        kwh: isTokenScan ? (parsed.kwh !== undefined ? parsed.kwh : '') : '',
+        stroomToken: isTokenScan ? (parsed.stroomToken || '') : '',
+        kwh: isTokenScan ? (parsed.kwh || '') : '',
         // Requirement: Pertahankan nama loket di semua struk menjadi LOKET PPOB ATHAR DIGITAL
         loket: 'LOKET PPOB ATHAR DIGITAL',
         alamat: parsed.alamat || prev.alamat || 'Jl. Raya Bapuhbandung Glagah',
-        headerTitle: parsed.headerTitle || (isIndihomeScan ? 'STRUK PEMBAYARAN TAGIHAN INDIHOME' : isTransferScan ? 'STRUK TRANSAKSI KIRIM UANG' : isBpjsScan ? 'STRUK PEMBAYARAN IURAN BPJS' : isTokenScan ? 'STRUK PEMBELIAN LISTRIK PRABAYAR' : 'STRUK PEMBAYARAN TAGIHAN LISTRIK'),
+        headerTitle: parsed.headerTitle || (isBpjsScan ? 'STRUK PEMBAYARAN IURAN BPJS' : isTransferScan ? 'STRUK TRANSAKSI KIRIM UANG' : isTokenScan ? 'STRUK PEMBELIAN LISTRIK PRABAYAR' : isIndihomeScan ? 'STRUK PEMBAYARAN TAGIHAN INDIHOME' : 'STRUK PEMBAYARAN TAGIHAN LISTRIK'),
         footerDisclaimer: parsed.footerDisclaimer || 'Simpan struk ini sebagai bukti pembayaran',
         footerGreeting: parsed.footerGreeting || 'Terimakasih',
         noRef: parsed.noRef || generateRandomNumericRef(),

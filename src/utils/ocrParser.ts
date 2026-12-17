@@ -1332,8 +1332,9 @@ export function parseReceiptFromOcr(ocrText: string): Partial<ReceiptData> {
   }
 
   // 13. Tanggal & Waktu
-  const tanggalMatch = text.match(/(?:TGL|TANGGAL|WAKTU|DATE)\s*[:.]?\s*([0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4}(?:\s+[0-9]{1,2}:[0-9]{1,2}(?::[0-9]{1,2})?)?)/i) ||
-                       text.match(/\b([0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4}\s+[0-9]{1,2}:[0-9]{1,2}(?::[0-9]{1,2})?)\b/);
+  const tanggalMatch = text.match(/(?:TGL|TANGGAL|WAKTU|DATE|JAM)\s*[:.]?\s*([0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4}(?:\s+[0-9]{1,2}:[0-9]{1,2}(?::[0-9]{1,2})?)?)/i) ||
+                       text.match(/\b([0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4}\s+[0-9]{1,2}:[0-9]{1,2}(?::[0-9]{1,2})?)\b/) ||
+                       text.match(/\b([0-9]{2,4}[\/\-][0-9]{1,2}[\/\-][0-9]{1,2}\s+[0-9]{1,2}:[0-9]{1,2}(?::[0-9]{1,2})?)\b/);
   if (tanggalMatch && tanggalMatch[1]) {
     parsed.tanggal = tanggalMatch[1].trim();
   } else {

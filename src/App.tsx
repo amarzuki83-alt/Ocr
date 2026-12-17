@@ -138,7 +138,7 @@ export default function App() {
         adminBank,
         totalBayar,
         noTelkom: isIndihomeScan ? (parsed.noTelkom || parsed.idPel || '') : '',
-        noPolis: isBpjsScan ? (parsed.noPolis || parsed.idPel || '') : '',
+        noPolis: isBpjsScan ? (parsed.noPolis || parsed.idPel || parsed.noTelkom || '') : '',
         jmlPeserta: isBpjsScan ? (parsed.jmlPeserta || '1 ORANG') : '',
         periode: isBpjsScan ? (parsed.periode || parsed.blnThn || '') : (isIndihomeScan ? '' : (parsed.periode || '')),
         // Pastikan sumber dana / pengirim, no rekening tujuan, dan penerima strictly menggunakan data hasil upload

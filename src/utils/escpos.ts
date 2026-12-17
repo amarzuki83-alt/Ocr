@@ -275,7 +275,7 @@ export function generatePlainTextReceipt(data: ReceiptData, paperSize: PaperSize
     if (data.namaPengirim) lines.push(formatTwoColumns('SUMBER DANA', data.namaPengirim.toUpperCase(), width));
     lines.push(formatTwoColumns('STATUS', (data.statusTransaksi || 'BERHASIL / SUKSES').toUpperCase(), width));
   } else if (isBpjs) {
-    lines.push(formatTwoColumns('NO POLIS', data.noPolis || data.idPel || '-', width));
+    lines.push(formatTwoColumns('NO POLIS', data.noPolis || data.idPel || data.noTelkom || '-', width));
     if (data.nama) lines.push(formatTwoColumns('NAMA', data.nama, width));
     lines.push(formatTwoColumns('JML PESERTA', data.jmlPeserta || '1 ORANG', width));
     lines.push(formatTwoColumns('PERIODE', data.periode || data.blnThn || '-', width));
@@ -452,7 +452,7 @@ export function buildEscPosBuffer(data: ReceiptData, paperSize: PaperSize = '58m
     addText(formatTwoColumns('STATUS', (data.statusTransaksi || 'BERHASIL / SUKSES').toUpperCase(), width) + '\n');
   } else if (isBpjs) {
     addBytes(ESC_POS.BOLD_ON);
-    addText(formatTwoColumns('NO POLIS', data.noPolis || data.idPel || '-', width) + '\n');
+    addText(formatTwoColumns('NO POLIS', data.noPolis || data.idPel || data.noTelkom || '-', width) + '\n');
     addBytes(ESC_POS.BOLD_OFF);
     if (data.nama) addText(formatTwoColumns('NAMA', data.nama, width) + '\n');
     addText(formatTwoColumns('JML PESERTA', data.jmlPeserta || '1 ORANG', width) + '\n');

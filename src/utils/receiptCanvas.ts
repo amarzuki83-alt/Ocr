@@ -146,7 +146,7 @@ export function generateReceiptCanvas(data: ReceiptData, paperSize: PaperSize = 
       y += 15;
     }
   } else if (isBpjs) {
-    drawRowWithColon(ctx, 'NO POLIS', data.noPolis || data.idPel || '-', xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });
+    drawRowWithColon(ctx, 'NO POLIS', data.noPolis || data.idPel || data.noTelkom || '-', xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });
     y += 15;
     if (data.nama) {
       drawRowWithColon(ctx, 'NAMA', data.nama.toUpperCase(), xLabel, xColon, xValue, y, { boldValue: true, fontSize: valueFontSize });

@@ -321,7 +321,7 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
                 <div className={`grid ${is58 ? 'grid-cols-[74px_10px_1fr]' : 'grid-cols-[98px_12px_1fr]'} items-baseline`}>
                   <span className="text-slate-700 font-semibold">NO POLIS</span>
                   <span className="text-slate-900 font-bold text-center">:</span>
-                  <span className="text-slate-950 font-bold tracking-wider text-left">{data.noPolis || data.idPel || '-'}</span>
+                  <span className="text-slate-950 font-bold tracking-wider text-left">{data.noPolis || data.idPel || data.noTelkom || '-'}</span>
                 </div>
 
                 {data.nama && (

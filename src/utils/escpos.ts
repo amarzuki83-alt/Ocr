@@ -88,6 +88,7 @@ export function isTokenReceipt(data: ReceiptData): boolean {
  * Detects if the receipt is for Tagihan IndiHome / Telkom
  */
 export function isIndihomeReceipt(data: ReceiptData): boolean {
+  if (isBpjsReceipt(data)) return false;
   const header = (data.headerTitle || '').toUpperCase();
   const sub = (data.subHeader || '').toUpperCase();
   const prod = (data.produk || '').toUpperCase();
